@@ -43,4 +43,8 @@ func RegisterRoutes(mux *http.ServeMux) {
 
 	// --- ROUTE CONTACTS ---
 	mux.HandleFunc("POST /api/contact", controllers.SubmitContact)
+
+	// --- ROUTE TRANSAKSI & PEMBAYARAN ---
+	mux.HandleFunc("POST /api/shipping-rates", controllers.GetShippingRates)
+	mux.HandleFunc("POST /api/checkout", controllers.Checkout)
 }

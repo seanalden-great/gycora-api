@@ -3,12 +3,8 @@ package controllers
 import (
 	"database/sql"
 	"encoding/json"
-	"fmt"
 	"net/http"
-	"strings"
 	"time"
-
-	"github.com/golang-jwt/jwt/v5"
 
 	"github.com/seanalden-great/gycora-api/config"
 )
@@ -29,29 +25,29 @@ type CartRequest struct {
 }
 
 // Helper: Ekstrak ID User dari Header Authorization (Pengganti $request->user()->id)
-func getUserIDFromToken(r *http.Request) (int, error) {
-	authHeader := r.Header.Get("Authorization")
-	if authHeader == "" {
-		return 0, fmt.Errorf("missing authorization header")
-	}
+// func getUserIDFromToken(r *http.Request) (int, error) {
+// 	authHeader := r.Header.Get("Authorization")
+// 	if authHeader == "" {
+// 		return 0, fmt.Errorf("missing authorization header")
+// 	}
 
-	tokenString := strings.TrimPrefix(authHeader, "Bearer ")
-	token, err := jwt.Parse(tokenString, func(t *jwt.Token) (interface{}, error) {
-		return jwtSecretKey, nil // Menggunakan jwtSecretKey dari auth_ctrl.go
-	})
+// 	tokenString := strings.TrimPrefix(authHeader, "Bearer ")
+// 	token, err := jwt.Parse(tokenString, func(t *jwt.Token) (interface{}, error) {
+// 		return jwtSecretKey, nil // Menggunakan jwtSecretKey dari auth_ctrl.go
+// 	})
 
-	if err != nil || !token.Valid {
-		return 0, fmt.Errorf("invalid token")
-	}
+// 	if err != nil || !token.Valid {
+// 		return 0, fmt.Errorf("invalid token")
+// 	}
 
-	claims, ok := token.Claims.(jwt.MapClaims)
-	if !ok {
-		return 0, fmt.Errorf("invalid claims")
-	}
+// 	claims, ok := token.Claims.(jwt.MapClaims)
+// 	if !ok {
+// 		return 0, fmt.Errorf("invalid claims")
+// 	}
 
-	userID := int(claims["user_id"].(float64))
-	return userID, nil
-}
+// 	userID := int(claims["user_id"].(float64))
+// 	return userID, nil
+// }
 
 // =========================================================================
 // 1. GET: Ambil Semua Isi Keranjang (index)
